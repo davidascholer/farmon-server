@@ -1,0 +1,70 @@
+# Begin external endpoints for testing
+
+### Auth for testing
+POST http://localhost:8000/auth/jwt/create/
+Content-Type: application/json
+
+{
+  "email": "test_client_with_farm@test.com",
+  "domain": "farmonusa.com",
+  "password": "testpassword"
+}
+
+### Auth for testing
+POST http://localhost:8000/auth/jwt/create/
+Content-Type: application/json
+
+{
+  "email": "test_client_without_farm@test.com",
+  "domain": "farmonusa.com",
+  "password": "testpassword"
+}
+
+### Get users farm for testing
+GET http://localhost:8000/farmon_farms/farm_user_farm/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0Njg2MTkyLCJpYXQiOjE3NDQ2ODQzOTIsImp0aSI6IjQwNGNkMzcwNzFjZjQwMDY5OTBjYjI1OTQyYTRlOWU5IiwidXNlcl9pZCI6MTJ9.zoXLq75hxpfseulU3ae0G68c8BXX0K3a7HoqoeYbhlA
+
+### Update a product's inventory for testing
+PATCH http://localhost:8000/farmon_farms/farm_update_product_inventory/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0Njg2MTkyLCJpYXQiOjE3NDQ2ODQzOTIsImp0aSI6IjQwNGNkMzcwNzFjZjQwMDY5OTBjYjI1OTQyYTRlOWU5IiwidXNlcl9pZCI6MTJ9.zoXLq75hxpfseulU3ae0G68c8BXX0K3a7HoqoeYbhlA
+
+  {
+    "product_name": "APPLES",
+    "quantity_in_stock": 7
+  }
+
+# End external endpoints for testing
+
+
+### get a user's farm's transactions (user with farm)
+GET http://localhost:8000/farmon_transactions/get_farm_transactions/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0Njg2MTkyLCJpYXQiOjE3NDQ2ODQzOTIsImp0aSI6IjQwNGNkMzcwNzFjZjQwMDY5OTBjYjI1OTQyYTRlOWU5IiwidXNlcl9pZCI6MTJ9.zoXLq75hxpfseulU3ae0G68c8BXX0K3a7HoqoeYbhlA
+
+
+### get a user's transactions (client/ no farm)
+GET http://localhost:8000/farmon_transactions/get_user_transactions/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0Njg2ODQ3LCJpYXQiOjE3NDQ2ODUwNDcsImp0aSI6ImI0MjI0Njk1ZGRlMjQ5NGQ5YTYzNjliNWFjM2Y1MTRmIiwidXNlcl9pZCI6MTN9.DqAcn4y5HFC-fWia5HZjrUEB8TgUheiSKLz2ctF9XIw
+
+### Create a transaction (client/ no farm account)
+### Make sure a farm with matching information is created (id, payment_method, discount_code, products, payment_code).
+POST http://localhost:8000/farmon_transactions/create_transaction/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0Njg2MTYzLCJpYXQiOjE3NDQ2ODQzNjMsImp0aSI6IjdhNGIxOTQyYzNiZDQ2ZGE5MGEwZTdkZGJjZDZkNTFiIiwidXNlcl9pZCI6MTN9.EHE8bfV7zOAghmk2QH1q6o34596ThEPDzNelpWex--M
+
+{
+  "farm_id": 14,
+  "commit": true,
+  "payment_method": "CASH",
+  "products": [
+    {
+      "product_name": "APPLES",
+      "quantity": 3
+    }
+  ],
+  "payment_code": "123456",
+  "commit": true
+}

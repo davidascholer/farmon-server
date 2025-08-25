@@ -1,0 +1,123 @@
+# Start calls for testing
+
+### Auth for testing
+POST http://localhost:8000/auth/jwt/create/
+Content-Type: application/json
+
+{
+  "email": "test_client_without_farm@test.com",
+  "domain": "farmonusa.com",
+  "password": "testpassword"
+}
+
+# End calls for testing
+
+### Get a farmon profile for a user (not a farm) or create if one does not exist
+GET http://localhost:8000/farmon_users/get_user_profile/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0NzgxMTI1LCJpYXQiOjE3NDQ3NzkzMjUsImp0aSI6IjBmZTQxNTZjZjQzNjQxOGJhYjk2OWVkNWY1Yzc5YWMwIiwidXNlcl9pZCI6MTN9.xg9XJEDS1EKjdQy7s3saGdwJgbPTV12qoXyNtZvwtv0
+
+# Feature not yet implemented
+# ### Get the farmon profile reviews
+# GET http://localhost:8000/farmon_users/reviews
+# Content-Type: application/json
+# Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0NzgxMTI1LCJpYXQiOjE3NDQ3NzkzMjUsImp0aSI6IjBmZTQxNTZjZjQzNjQxOGJhYjk2OWVkNWY1Yzc5YWMwIiwidXNlcl9pZCI6MTN9.xg9XJEDS1EKjdQy7s3saGdwJgbPTV12qoXyNtZvwtv0
+
+### Get the farmon profile saved farms
+GET http://localhost:8000/farmon_users/saved_farms
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0NzgxMTI1LCJpYXQiOjE3NDQ3NzkzMjUsImp0aSI6IjBmZTQxNTZjZjQzNjQxOGJhYjk2OWVkNWY1Yzc5YWMwIiwidXNlcl9pZCI6MTN9.xg9XJEDS1EKjdQy7s3saGdwJgbPTV12qoXyNtZvwtv0
+
+### Get the farmon profile messages
+GET http://localhost:8000/farmon_users/messages
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0NzgxMTI1LCJpYXQiOjE3NDQ3NzkzMjUsImp0aSI6IjBmZTQxNTZjZjQzNjQxOGJhYjk2OWVkNWY1Yzc5YWMwIiwidXNlcl9pZCI6MTN9.xg9XJEDS1EKjdQy7s3saGdwJgbPTV12qoXyNtZvwtv0
+
+# Notifications
+
+### Return all notifications
+GET http://localhost:8000/farmon_users/notifications/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0NzgxMTI1LCJpYXQiOjE3NDQ3NzkzMjUsImp0aSI6IjBmZTQxNTZjZjQzNjQxOGJhYjk2OWVkNWY1Yzc5YWMwIiwidXNlcl9pZCI6MTN9.xg9XJEDS1EKjdQy7s3saGdwJgbPTV12qoXyNtZvwtv0
+
+### Add a notifications
+POST http://localhost:8000/farmon_users/notifications/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0NzgxMTI1LCJpYXQiOjE3NDQ3NzkzMjUsImp0aSI6IjBmZTQxNTZjZjQzNjQxOGJhYjk2OWVkNWY1Yzc5YWMwIiwidXNlcl9pZCI6MTN9.xg9XJEDS1EKjdQy7s3saGdwJgbPTV12qoXyNtZvwtv0
+
+{
+  "farm_id": 14,
+  "message": "This is a test message",
+  "creation_date": "2025-04-15 07:02:05"
+}
+
+### Set a notifications to read = true
+PATCH http://localhost:8000/farmon_users/notifications/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0NzgxMTI1LCJpYXQiOjE3NDQ3NzkzMjUsImp0aSI6IjBmZTQxNTZjZjQzNjQxOGJhYjk2OWVkNWY1Yzc5YWMwIiwidXNlcl9pZCI6MTN9.xg9XJEDS1EKjdQy7s3saGdwJgbPTV12qoXyNtZvwtv0
+
+{
+  "creation_date": "2025-04-15 07:02:05"
+}
+
+### Delete a notification
+DELETE http://localhost:8000/farmon_users/notifications/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0NzgxMTI1LCJpYXQiOjE3NDQ3NzkzMjUsImp0aSI6IjBmZTQxNTZjZjQzNjQxOGJhYjk2OWVkNWY1Yzc5YWMwIiwidXNlcl9pZCI6MTN9.xg9XJEDS1EKjdQy7s3saGdwJgbPTV12qoXyNtZvwtv0
+
+{ "creation_date":"2025-04-15 07:02:05"}
+
+# Farms
+
+### Return all saved farms
+GET http://localhost:8000/farmon_users/saved_farms/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0NzgxMTI1LCJpYXQiOjE3NDQ3NzkzMjUsImp0aSI6IjBmZTQxNTZjZjQzNjQxOGJhYjk2OWVkNWY1Yzc5YWMwIiwidXNlcl9pZCI6MTN9.xg9XJEDS1EKjdQy7s3saGdwJgbPTV12qoXyNtZvwtv0
+
+### Add a saved farm
+POST http://localhost:8000/farmon_users/saved_farms/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0NzgxMTI1LCJpYXQiOjE3NDQ3NzkzMjUsImp0aSI6IjBmZTQxNTZjZjQzNjQxOGJhYjk2OWVkNWY1Yzc5YWMwIiwidXNlcl9pZCI6MTN9.xg9XJEDS1EKjdQy7s3saGdwJgbPTV12qoXyNtZvwtv0
+
+{ "farm_id": 12 }
+
+### Delete a saved farm
+DELETE http://localhost:8000/farmon_users/saved_farms/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0NzgxMTI1LCJpYXQiOjE3NDQ3NzkzMjUsImp0aSI6IjBmZTQxNTZjZjQzNjQxOGJhYjk2OWVkNWY1Yzc5YWMwIiwidXNlcl9pZCI6MTN9.xg9XJEDS1EKjdQy7s3saGdwJgbPTV12qoXyNtZvwtv0
+
+{ "farm_id": 12 }
+
+
+# Messages
+
+### Get all message
+GET http://localhost:8000/farmon_users/messages/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0NzgxMTI1LCJpYXQiOjE3NDQ3NzkzMjUsImp0aSI6IjBmZTQxNTZjZjQzNjQxOGJhYjk2OWVkNWY1Yzc5YWMwIiwidXNlcl9pZCI6MTN9.xg9XJEDS1EKjdQy7s3saGdwJgbPTV12qoXyNtZvwtv0
+
+### Send a message
+POST http://localhost:8000/farmon_users/messages/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0NzgxMTI1LCJpYXQiOjE3NDQ3NzkzMjUsImp0aSI6IjBmZTQxNTZjZjQzNjQxOGJhYjk2OWVkNWY1Yzc5YWMwIiwidXNlcl9pZCI6MTN9.xg9XJEDS1EKjdQy7s3saGdwJgbPTV12qoXyNtZvwtv0
+
+{ "farm_id": 14, "message": "hello from user1" }
+
+### Set a message's is_read property to true
+PATCH http://localhost:8000/farmon_users/messages/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0NzgxMTI1LCJpYXQiOjE3NDQ3NzkzMjUsImp0aSI6IjBmZTQxNTZjZjQzNjQxOGJhYjk2OWVkNWY1Yzc5YWMwIiwidXNlcl9pZCI6MTN9.xg9XJEDS1EKjdQy7s3saGdwJgbPTV12qoXyNtZvwtv0
+
+{ "creation_date": "2025-04-16 01:48:08"}
+
+### Delete a message
+DELETE http://localhost:8000/farmon_users/messages/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0NzgxMTI1LCJpYXQiOjE3NDQ3NzkzMjUsImp0aSI6IjBmZTQxNTZjZjQzNjQxOGJhYjk2OWVkNWY1Yzc5YWMwIiwidXNlcl9pZCI6MTN9.xg9XJEDS1EKjdQy7s3saGdwJgbPTV12qoXyNtZvwtv0
+
+{ "creation_date": "2025-04-16 01:48:08"}
+
+### Clear all message
+POST http://localhost:8000/farmon_users/clear_messages/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0NzgxMTI1LCJpYXQiOjE3NDQ3NzkzMjUsImp0aSI6IjBmZTQxNTZjZjQzNjQxOGJhYjk2OWVkNWY1Yzc5YWMwIiwidXNlcl9pZCI6MTN9.xg9XJEDS1EKjdQy7s3saGdwJgbPTV12qoXyNtZvwtv0

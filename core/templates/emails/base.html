@@ -1,0 +1,58 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: auto;
+            padding: 0;
+        }
+
+        table {
+            width: 600px;
+            border-collapse: collapse;
+            border: 0;
+            text-align: center;
+        }
+
+        p {
+            text-align: center;
+        }
+
+        a {
+            color: #1a82e2;
+            text-decoration: none;
+        }
+
+        .td-container {
+            padding: 5px;
+        }
+    </style>
+
+    <title>{{ subject }}</title>
+</head>
+
+<body>
+    <table role="presentation">
+        <tbody>
+            <tr>
+                <td class="td-container">
+                    <p>{{ header }}</p>
+                    <p>
+                        <a href="{{ url }}">{{ url_text }}</a>
+                    </p>
+                    <!-- <p">
+                                <img src="{{ path }}{% static 'images/logo.svg' %}" style="max-width: 30%; height: auto;">
+                            </p> -->
+                    <p>The {{ site_name }} Team</p>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+</body>
+
+</html>

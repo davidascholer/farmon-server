@@ -1,0 +1,102 @@
+[
+    {
+        "name": "Colony Creek Farm Stand",
+        "location": {
+            "address": "Flinn Rd Bow WA 98232",
+            "coordinates": {
+                "lat": 48.63917291243965,
+                "lng": -122.29722796407187
+            }
+        }
+    },
+    {
+        "name": "Around the Table Farm",
+        "location": {
+            "address": "20322 Pugh Rd NE Poulsbo WA 98370",
+            "coordinates": {
+                "lat": 47.80034372680192,
+                "lng": -122.62688777678034
+            }
+        }
+    },
+    {
+        "name": "Shoreline Farmers Market",
+        "location": {
+            "address": "18821 Aurora Ave N Shoreline WA 98133",
+            "coordinates": {
+                "lat": 47.78861303747079,
+                "lng": -122.34455114723376
+            }
+        }
+    },
+    {
+        "name": "Wallingford Farmers Market",
+        "location": {
+            "address": "4800 Meridian Ave N Seattle WA 98103",
+            "coordinates": {
+                "lat": 47.68684407620006,
+                "lng": -122.32639230604876
+            }
+        }
+    },
+    {
+        "name": "Lake Hills Farm Fresh Produce",
+        "location": {
+            "address": "15500 SE 16th St Bellevue WA 98007",
+            "coordinates": {
+                "lat": 47.61548743093781,
+                "lng": -122.12967152654434
+            }
+        }
+    },
+    {
+        "name": "Local Roots Farmstand",
+        "location": {
+            "address": "12400 262nd Ave NE Duvall WA 98109",
+            "coordinates": {
+                "lat": 47.73062910718451,
+                "lng": -121.98894050736043
+            }
+        }
+    },
+    {
+        "name": "Nature's Last Stand Farm",
+        "location": {
+            "address": "1534 W Snoqualmie River Rd NE Carnation WA 98014",
+            "coordinates": {
+                "lat": 47.64608078890738,
+                "lng": -121.9435434043979
+            }
+        }
+    },
+    {
+        "name": "Full Circle Farm",
+        "location": {
+            "address": "31904 NE 8th St Carnation WA 98014",
+            "coordinates": {
+                "lat": 47.635884992788746,
+                "lng": -121.9193316161512
+            }
+        }
+    },
+    {
+        "name": "Whistling Train Farm",
+        "location": {
+            "address": "27127 78th Ave S Kent WA 98032",
+            "coordinates": {
+                "lat": 47.37829387148883,
+                "lng": -122.23711133688906
+            }
+        }
+    },
+    {
+        "name": "Chipping Twig Farms",
+        "location": {
+            "address": "19314 Orting Kapowsin Hwy E Orting WA 98360",
+            "coordinates": {
+                "lat": 47.10605013859003,
+                "lng": -122.22046573246948
+            }
+        }
+    }
+]

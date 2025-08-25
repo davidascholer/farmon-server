@@ -1,0 +1,371 @@
+### Auth for testing a farm stand
+POST http://localhost:8000/auth/jwt/create/
+Content-Type: application/json
+
+{
+  "email": "test_client_with_farm_stand@test.com",
+  "domain": "farmonusa.com",
+  "password": "testpassword"
+}
+
+### Auth for testing a farm store
+POST http://localhost:8000/auth/jwt/create/
+Content-Type: application/json
+
+{
+  "email": "test_client_with_farm_store@test.com",
+  "domain": "farmonusa.com",
+  "password": "testpassword"
+}
+
+### Auth for testing
+POST http://localhost:8000/auth/jwt/create/
+Content-Type: application/json
+
+{
+  "email": "FarmStandTwelve@test.com",
+  "domain": "farmonusa.com",
+  "password": "testpassword"
+}
+
+### Auth for testing
+POST http://localhost:8000/auth/jwt/create/
+Content-Type: application/json
+
+{
+  "email": "FarmStand@test.com",
+  "domain": "farmonusa.com",
+  "password": "testpassword"
+}
+
+### Get all farms
+GET http://localhost:8000/farmon_farms/farms/
+Content-Type: application/json
+
+### Get farm by farm id
+POST http://localhost:8000/farmon_farms/get_farm_by_id/
+Content-Type: application/json
+
+{"farm_id": 15}
+
+# Farm stand = 2, Farm store = 1
+### Create a farm
+POST http://localhost:8000/farmon_farms/farm_user_farm/
+Content-Type: application/json
+Authorization: JWT 
+
+{"name":"Farm Stand ","farm_type":2,"location":{"address":"Seattle WA","coordinates":{"lat":, "lng":}},"payment_methods":["CASH","VENMO"],"products":[{"product_name":"APPLES","quantity_in_stock":4,"price_per_unit":1.99,"unit":"each"},{"product_name":"ORANGES","quantity_in_stock":10,"price_per_unit":2.5,"unit":"each"},{"product_name":"CHERRIES","quantity_in_stock":50,"price_per_unit":5.99,"unit":"lbs"},{"product_name":"BANANAS","quantity_in_stock":20,"price_per_unit":0.99,"unit":"lbs"},{"product_name":"PEACHES","quantity_in_stock":100,"price_per_unit":1.99,"unit":"each"},{"product_name":"WATERMELON","quantity_in_stock":20,"price_per_unit":4.99,"unit":"lbs"},{"product_name":"APRICOTS","quantity_in_stock":70,"price_per_unit":1.99,"unit":"lbs"}],"hours":{"monday":{"open":"6am","close":"6pm"},"tuesday":{"open":"6am","close":"6pm"},"wednesday":{"open":"6am","close":"6pm"},"thursday":{"open":"6am","close":"6pm"},"friday":{"open":"6am","close":"6pm"},"saturday":{"open":"9am","close":"3pm"},"sunday":{"open":"closed","close":"closed"}},"phone":"206-282-5313","description":"An actual cafe used for testing. Use payment code 123456 to complete a purchase.","payment_code":"123456"}
+
+### Get the users farm
+GET http://localhost:8000/farmon_farms/farm_user_farm/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0OTMyNzExLCJpYXQiOjE3NDQ5MzA5MTEsImp0aSI6IjcwOWUwNDU1MjA1ZjRkNDc5MjUxODgxMjdmYWNhMjRiIiwidXNlcl9pZCI6MTV9.NjR6PJczZLkUA2NvH2L1vgTCMDRstW2J06T_f_YU4i8
+
+# Name
+
+### Get the user's farm name
+GET http://localhost:8000/farmon_farms/farm_name/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0OTMyNzExLCJpYXQiOjE3NDQ5MzA5MTEsImp0aSI6IjcwOWUwNDU1MjA1ZjRkNDc5MjUxODgxMjdmYWNhMjRiIiwidXNlcl9pZCI6MTV9.NjR6PJczZLkUA2NvH2L1vgTCMDRstW2J06T_f_YU4i8
+
+### Set the user's farm name
+POST http://localhost:8000/farmon_farms/farm_name/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0OTMyNzExLCJpYXQiOjE3NDQ5MzA5MTEsImp0aSI6IjcwOWUwNDU1MjA1ZjRkNDc5MjUxODgxMjdmYWNhMjRiIiwidXNlcl9pZCI6MTV9.NjR6PJczZLkUA2NvH2L1vgTCMDRstW2J06T_f_YU4i8
+
+{
+  "name": "Test Farm Stand"
+}
+
+### Get a farm's name by id
+POST http://localhost:8000/farmon_farms/farm_get_farm_name_by_id/
+Content-Type: application/json
+
+{
+  "farm_id": 15
+}
+
+
+# Farm Type
+
+### Get the user's farm type
+GET http://localhost:8000/farmon_farms/farm_type/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0OTMyNzExLCJpYXQiOjE3NDQ5MzA5MTEsImp0aSI6IjcwOWUwNDU1MjA1ZjRkNDc5MjUxODgxMjdmYWNhMjRiIiwidXNlcl9pZCI6MTV9.NjR6PJczZLkUA2NvH2L1vgTCMDRstW2J06T_f_YU4i8
+
+### Set the user's farm type
+POST http://localhost:8000/farmon_farms/farm_type/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0OTMyNzExLCJpYXQiOjE3NDQ5MzA5MTEsImp0aSI6IjcwOWUwNDU1MjA1ZjRkNDc5MjUxODgxMjdmYWNhMjRiIiwidXNlcl9pZCI6MTV9.NjR6PJczZLkUA2NvH2L1vgTCMDRstW2J06T_f_YU4i8
+
+{
+  "farm_type": 2
+}
+
+### Get a farm's type by id
+POST http://localhost:8000/farmon_farms/farm_get_farm_type_by_id/
+Content-Type: application/json
+
+{
+  "farm_id": 13
+}
+
+# Payment Methods
+
+### Get the user's farm's payment methods
+GET http://localhost:8000/farmon_farms/farm_payment_methods/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0OTMyNzExLCJpYXQiOjE3NDQ5MzA5MTEsImp0aSI6IjcwOWUwNDU1MjA1ZjRkNDc5MjUxODgxMjdmYWNhMjRiIiwidXNlcl9pZCI6MTV9.NjR6PJczZLkUA2NvH2L1vgTCMDRstW2J06T_f_YU4i8
+
+
+### Set the user's farm's payment methods
+POST http://localhost:8000/farmon_farms/farm_payment_methods/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0OTMyNzExLCJpYXQiOjE3NDQ5MzA5MTEsImp0aSI6IjcwOWUwNDU1MjA1ZjRkNDc5MjUxODgxMjdmYWNhMjRiIiwidXNlcl9pZCI6MTV9.NjR6PJczZLkUA2NvH2L1vgTCMDRstW2J06T_f_YU4i8
+
+{
+  "payment_methods": [
+    "CASH",
+    "VENMO",
+    "PAYPAL"
+  ]
+}
+
+### Get a farm's payment methods by id
+POST http://localhost:8000/farmon_farms/farm_get_payment_methods_by_id/
+Content-Type: application/json
+
+{
+  "farm_id":15
+}
+
+
+# Products
+
+### Get the user farm product
+GET http://localhost:8000/farmon_farms/farm_product/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0OTMyNzExLCJpYXQiOjE3NDQ5MzA5MTEsImp0aSI6IjcwOWUwNDU1MjA1ZjRkNDc5MjUxODgxMjdmYWNhMjRiIiwidXNlcl9pZCI6MTV9.NjR6PJczZLkUA2NvH2L1vgTCMDRstW2J06T_f_YU4i8
+
+### Add a product in the user farm products
+POST http://localhost:8000/farmon_farms/farm_product/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0OTMyNzExLCJpYXQiOjE3NDQ5MzA5MTEsImp0aSI6IjcwOWUwNDU1MjA1ZjRkNDc5MjUxODgxMjdmYWNhMjRiIiwidXNlcl9pZCI6MTV9.NjR6PJczZLkUA2NvH2L1vgTCMDRstW2J06T_f_YU4i8
+
+  {
+    "product_name": "BANANAS",
+    "quantity_in_stock": 40,
+    "price_per_unit": 0.50,
+    "unit": "each"
+  }
+
+### Replace a product in the user farm products
+PATCH http://localhost:8000/farmon_farms/farm_product/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0OTMyNzExLCJpYXQiOjE3NDQ5MzA5MTEsImp0aSI6IjcwOWUwNDU1MjA1ZjRkNDc5MjUxODgxMjdmYWNhMjRiIiwidXNlcl9pZCI6MTV9.NjR6PJczZLkUA2NvH2L1vgTCMDRstW2J06T_f_YU4i8
+
+  {
+    "product_name": "CHERRIES",
+    "quantity_in_stock": 40,
+    "price_per_unit": 4.00,
+    "unit": "kg"
+  }
+
+### Delete the product from the user farm
+DELETE http://localhost:8000/farmon_farms/farm_product/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0OTMyNzExLCJpYXQiOjE3NDQ5MzA5MTEsImp0aSI6IjcwOWUwNDU1MjA1ZjRkNDc5MjUxODgxMjdmYWNhMjRiIiwidXNlcl9pZCI6MTV9.NjR6PJczZLkUA2NvH2L1vgTCMDRstW2J06T_f_YU4i8
+
+  {
+    "product_name": "CHERRIES"
+  }
+
+### Update a product's inventory
+PATCH http://localhost:8000/farmon_farms/farm_update_product_inventory/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0OTMyNzExLCJpYXQiOjE3NDQ5MzA5MTEsImp0aSI6IjcwOWUwNDU1MjA1ZjRkNDc5MjUxODgxMjdmYWNhMjRiIiwidXNlcl9pZCI6MTV9.NjR6PJczZLkUA2NvH2L1vgTCMDRstW2J06T_f_YU4i8
+
+  {
+    "product_name": "BANANAS",
+    "quantity_in_stock": 40
+  }
+
+
+# Location
+
+### Post the user's farm's location
+POST http://localhost:8000/farmon_farms/farm_location/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0OTMyNzExLCJpYXQiOjE3NDQ5MzA5MTEsImp0aSI6IjcwOWUwNDU1MjA1ZjRkNDc5MjUxODgxMjdmYWNhMjRiIiwidXNlcl9pZCI6MTV9.NjR6PJczZLkUA2NvH2L1vgTCMDRstW2J06T_f_YU4i8
+
+{
+  "location": {
+    "address": "600 Queen Anne Ave North Seattle WA 98109",
+    "coordinates": {
+      "lat": 47.62536215187927,
+      "lng": -122.35655345403242
+    }
+  }
+}
+
+
+# Hours
+
+### Post the user's farm hours
+POST http://localhost:8000/farmon_farms/farm_hours/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0OTMyNzExLCJpYXQiOjE3NDQ5MzA5MTEsImp0aSI6IjcwOWUwNDU1MjA1ZjRkNDc5MjUxODgxMjdmYWNhMjRiIiwidXNlcl9pZCI6MTV9.NjR6PJczZLkUA2NvH2L1vgTCMDRstW2J06T_f_YU4i8
+
+{
+  "hours": {
+    "monday": {
+      "open": "0",
+      "close": "closed"
+    },
+    "tuesday": {
+      "open": "8am",
+      "close": "5pm"
+    },
+    "wednesday": {
+      "open": "8am",
+      "close": "5pm"
+    },
+    "thursday": {
+      "open": "8am",
+      "close": "5pm"
+    },
+    "friday": {
+      "open": "8am",
+      "close": "5pm"
+    },
+    "saturday": {
+      "open": "9am",
+      "close": "3pm"
+    },
+    "sunday": {
+      "open": "closed",
+      "close": "closed"
+    }
+  }
+}
+
+
+# Payment Code
+
+### Post the user's farm payment code
+POST http://localhost:8000/farmon_farms/farm_payment_code/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0OTMyNzExLCJpYXQiOjE3NDQ5MzA5MTEsImp0aSI6IjcwOWUwNDU1MjA1ZjRkNDc5MjUxODgxMjdmYWNhMjRiIiwidXNlcl9pZCI6MTV9.NjR6PJczZLkUA2NvH2L1vgTCMDRstW2J06T_f_YU4i8
+
+{
+  "payment_code": "654321"
+}
+
+
+# Phone
+
+### Post the user's phone number
+POST http://localhost:8000/farmon_farms/farm_phone/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0OTMyNzExLCJpYXQiOjE3NDQ5MzA5MTEsImp0aSI6IjcwOWUwNDU1MjA1ZjRkNDc5MjUxODgxMjdmYWNhMjRiIiwidXNlcl9pZCI6MTV9.NjR6PJczZLkUA2NvH2L1vgTCMDRstW2J06T_f_YU4i8
+
+{
+  "phone": "555-5678"
+}
+
+
+# Description
+
+### Post the user's farm description
+POST http://localhost:8000/farmon_farms/farm_description/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0OTMyNzExLCJpYXQiOjE3NDQ5MzA5MTEsImp0aSI6IjcwOWUwNDU1MjA1ZjRkNDc5MjUxODgxMjdmYWNhMjRiIiwidXNlcl9pZCI6MTV9.NjR6PJczZLkUA2NvH2L1vgTCMDRstW2J06T_f_YU4i8
+
+{
+  "description": "This is a new farm description"
+}
+
+
+# Notifications
+
+### Get the user farm notifications
+GET http://localhost:8000/farmon_farms/farm_notification/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0OTMyNzExLCJpYXQiOjE3NDQ5MzA5MTEsImp0aSI6IjcwOWUwNDU1MjA1ZjRkNDc5MjUxODgxMjdmYWNhMjRiIiwidXNlcl9pZCI6MTV9.NjR6PJczZLkUA2NvH2L1vgTCMDRstW2J06T_f_YU4i8
+
+
+### Add a farm notification
+POST http://localhost:8000/farmon_farms/farm_notification/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0OTMyNzExLCJpYXQiOjE3NDQ5MzA5MTEsImp0aSI6IjcwOWUwNDU1MjA1ZjRkNDc5MjUxODgxMjdmYWNhMjRiIiwidXNlcl9pZCI6MTV9.NjR6PJczZLkUA2NvH2L1vgTCMDRstW2J06T_f_YU4i8
+
+{
+  "message": "This is a test message"
+}
+
+### Delete the user farm notifications
+DELETE http://localhost:8000/farmon_farms/farm_notification/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0OTMyNzExLCJpYXQiOjE3NDQ5MzA5MTEsImp0aSI6IjcwOWUwNDU1MjA1ZjRkNDc5MjUxODgxMjdmYWNhMjRiIiwidXNlcl9pZCI6MTV9.NjR6PJczZLkUA2NvH2L1vgTCMDRstW2J06T_f_YU4i8
+
+{ "creation_date": "2025-04-16 04:40:24"}
+
+
+# Messages 
+
+### Get all messages
+GET http://localhost:8000/farmon_farms/farm_messages/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0OTMyNzExLCJpYXQiOjE3NDQ5MzA5MTEsImp0aSI6IjcwOWUwNDU1MjA1ZjRkNDc5MjUxODgxMjdmYWNhMjRiIiwidXNlcl9pZCI6MTV9.NjR6PJczZLkUA2NvH2L1vgTCMDRstW2J06T_f_YU4i8
+
+### Send a message
+POST http://localhost:8000/farmon_farms/farm_messages/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0OTMyNzExLCJpYXQiOjE3NDQ5MzA5MTEsImp0aSI6IjcwOWUwNDU1MjA1ZjRkNDc5MjUxODgxMjdmYWNhMjRiIiwidXNlcl9pZCI6MTV9.NjR6PJczZLkUA2NvH2L1vgTCMDRstW2J06T_f_YU4i8
+
+{ "user_id": 13, "message": "hello from farm" }
+
+### Delete a message
+DELETE http://localhost:8000/farmon_farms/farm_messages/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0OTMyNzExLCJpYXQiOjE3NDQ5MzA5MTEsImp0aSI6IjcwOWUwNDU1MjA1ZjRkNDc5MjUxODgxMjdmYWNhMjRiIiwidXNlcl9pZCI6MTV9.NjR6PJczZLkUA2NvH2L1vgTCMDRstW2J06T_f_YU4i8
+
+{ "creation_date": "2025-04-16 22:16:12"}
+
+### Clear all message
+POST http://localhost:8000/farmon_farms/farm_clear_messages/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0OTMyNzExLCJpYXQiOjE3NDQ5MzA5MTEsImp0aSI6IjcwOWUwNDU1MjA1ZjRkNDc5MjUxODgxMjdmYWNhMjRiIiwidXNlcl9pZCI6MTV9.NjR6PJczZLkUA2NvH2L1vgTCMDRstW2J06T_f_YU4i8
+
+
+# Discount
+
+### Get the user's farm discount
+GET http://localhost:8000/farmon_farms/farm_discount/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0OTMyNzExLCJpYXQiOjE3NDQ5MzA5MTEsImp0aSI6IjcwOWUwNDU1MjA1ZjRkNDc5MjUxODgxMjdmYWNhMjRiIiwidXNlcl9pZCI6MTV9.NjR6PJczZLkUA2NvH2L1vgTCMDRstW2J06T_f_YU4i8
+
+### Create a discount
+POST http://localhost:8000/farmon_farms/farm_discount/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ1MjIyMzkyLCJpYXQiOjE3NDUyMjA1OTIsImp0aSI6IjE4NWJmMTAyNzQ5NjRjYmQ5YmE2MDZkN2YwOTc4ZTY0IiwidXNlcl9pZCI6MTV9._e0uPgOK43_Ofyrk5y95tzWRWJpuZdLLnE51M86qxdw
+
+{
+  "discount_code": "30OFF",
+  "discount_message": "Get 30% off on all orders during weekends!",
+  "expiration": "2023-10-01",
+  "discount_percentage": 0.30
+}
+
+### Delete a discount
+DELETE http://localhost:8000/farmon_farms/farm_discount/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ0OTMyNzExLCJpYXQiOjE3NDQ5MzA5MTEsImp0aSI6IjcwOWUwNDU1MjA1ZjRkNDc5MjUxODgxMjdmYWNhMjRiIiwidXNlcl9pZCI6MTV9.NjR6PJczZLkUA2NvH2L1vgTCMDRstW2J06T_f_YU4i8
+
+{
+  "discount_code": "30OFF"
+}
+
+### Get the farm data from json
+GET http://localhost:8000/farmon_farms/get_unlisted_farms/
+Content-Type: application/json

@@ -1,0 +1,1 @@
+get_username = lambda email, domain: email + '_' + domain

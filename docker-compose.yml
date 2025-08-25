@@ -1,0 +1,36 @@
+name: test_auth_app_compose
+
+services:
+  web:
+    build: .
+    # wait-for-it.sh is a popular script that will wait on the availability of a host:TCP port.
+    command: ./wait-for-it.sh mysql:3306 -- ./docker-entrypoint.sh
+    environment:
+      - MYSQL_DOCKER_DB_NAME=mysql_db
+      - MYSQL_DOCKER_HOST=mysql
+      - MYSQL_DOCKER_USER=mysql_user
+      - MYSQL_DOCKER_PASSWORD=mysql_password
+      - MYSQL_DOCKER_PORT=3306
+    ports:
+      - 8000:8000
+    depends_on:
+      - mysql
+    restart: on-failure
+  mysql:
+    image: mysql:8.0
+    environment:
+      - MYSQL_ROOT_PASSWORD=mysql_password
+      - MYSQL_DATABASE=mysql_db
+      - MYSQL_USER=mysql_user
+      - MYSQL_PASSWORD=mysql_password
+    ports:
+      - 3306:3306
+  smtp4dev:
+      image: rnwood/smtp4dev
+      ports:
+          # - '2525:25'
+          - '8001:80'
+      tty: true
+      stdin_open: true
+      restart: always
+

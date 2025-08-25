@@ -1,0 +1,132 @@
+### Create a user
+POST http://localhost:8000/auth/users/
+Content-Type: application/json
+
+{
+  "email": "test@test.com",
+  "password": "testpassword",
+  "domain": "test.com",
+  "password2": "testpassword"
+}
+
+### Send an activation email
+POST http://localhost:8000/mfa/send_mfa_token/
+Content-Type: application/json
+
+{
+  "email": "test@test.com",
+  "domain": "test.com"
+}
+
+### Activate a user 
+POST http://localhost:8000/profile/activate_user/
+Content-Type: application/json
+
+{
+  "token":"duogiavtbsyqskvyu2ylpnbngavu6w"
+}
+
+### Activate a user (no email verification)
+POST http://localhost:8000/profile/activate_user_whitelist/
+Content-Type: application/json
+
+{
+  "email":"test@test.com",
+  "domain":"whitelistedsite.com"
+}
+
+### Create auth token
+POST http://localhost:8000/auth/jwt/create/
+Content-Type: application/json
+
+{
+  "email": "test@farmonusa.com",
+  "domain": "test.com",
+  "password": "testpassword"
+}
+
+### Refresh auth token
+POST http://localhost:8000/auth/jwt/refresh/
+Content-Type: application/json
+
+{
+  "refresh": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoicmVmcmVzaCIsImV4cCI6MTc3NTg2MzkyNiwiaWF0IjoxNzQ0MzI3OTI2LCJqdGkiOiI5YjljMDdhMzgzYTI0MDY2YjdhMTdhNDE3ODQyODRmNiIsInVzZXJfaWQiOjEwfQ.HUYw9tAY_xi6S19gcymShdL0od8qu_2fBlAVD5Lv46o"
+}
+
+### Get user info
+GET  http://localhost:8000/auth/users/me/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ1MDM3OTQ0LCJpYXQiOjE3NDUwMzYxNDQsImp0aSI6IjBhNzRiNDQyNTU1OTRiZThiZThmYjk4YTNkZjc4Zjc1IiwidXNlcl9pZCI6MTZ9.Ij0c33hbyI71o1jL5L9MoWoacJUmOZwZz01S8jmtmtY
+
+### Get user info (tuned)
+GET  http://localhost:8000/profile/get_user/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQzMTk2ODA2LCJpYXQiOjE3NDMxOTUwMDYsImp0aSI6IjQ5YTZhMmQ0YjA5NjRiMTZhZjk3MGZlZmVhNmNhMGNiIiwidXNlcl9pZCI6NH0.FS8h5p70XbcF4ewhuBKEkzUwKEZWH7LUd2Bcbr_0hJQ
+
+### Verify user is signed in
+POST  http://localhost:8000/auth/jwt/verify/
+Content-Type: application/json
+
+{
+  "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQzMTk2ODA2LCJpYXQiOjE3NDMxOTUwMDYsImp0aSI6IjQ5YTZhMmQ0YjA5NjRiMTZhZjk3MGZlZmVhNmNhMGNiIiwidXNlcl9pZCI6NH0.FS8h5p70XbcF4ewhuBKEkzUwKEZWH7LUd2Bcbr_0hJQ"
+}
+
+### Update user info
+PATCH  http://localhost:8000/profile/update_user/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQyNjIxNjc0LCJpYXQiOjE3NDI2MDAxOTcsImp0aSI6ImE2OTk1MTA3N2JmMDQ4YzQ4ODAxYTQzNTMwMTVhMGNhIiwidXNlcl9pZCI6MX0.eeT6AuWNE5FTxfYEOP3TBgHnNeKm8hGXIWwQoty6aKQ
+
+{
+  "first_name": "david",
+  "last_name": "smith"
+}
+
+### Send an mfa code via email
+POST http://localhost:8000/mfa/send_mfa_code/
+Content-Type: application/json
+
+{
+  "email": "test@test.com",
+  "domain": "test.com"
+}
+
+### Change password
+POST http://localhost:8000/profile/reset_password/
+Content-Type: application/json
+
+{
+  "email": "test@test.com",
+  "domain": "test.com",
+  "password": "testpassword",
+  "code": "9ZQJW6"
+}
+
+### Deactivate user
+POST http://localhost:8000/profile/deactivate/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzM1MjA5NjcyLCJpYXQiOjE3MzUyMDc4NzIsImp0aSI6ImIzZGUzYjNlMzA5NjQ5YWM5NWYzYTE1NTAxZmE5NGVmIiwidXNlcl9pZCI6Mn0.7y9si3G-Okp7FOBUpi8TkeeVBoLNoYwvk8vE6uLPVI8
+
+{
+  "email": "test@test.com",
+  "domain": "test.com",
+  "password": "testpassword"
+}
+
+### Get user settings
+GET  http://localhost:8000/profile/user_settings/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ1MDM3OTQ0LCJpYXQiOjE3NDUwMzYxNDQsImp0aSI6IjBhNzRiNDQyNTU1OTRiZThiZThmYjk4YTNkZjc4Zjc1IiwidXNlcl9pZCI6MTZ9.Ij0c33hbyI71o1jL5L9MoWoacJUmOZwZz01S8jmtmtY
+
+### Post a new user settings object
+POST  http://localhost:8000/profile/user_settings/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ1MDM3OTQ0LCJpYXQiOjE3NDUwMzYxNDQsImp0aSI6IjBhNzRiNDQyNTU1OTRiZThiZThmYjk4YTNkZjc4Zjc1IiwidXNlcl9pZCI6MTZ9.Ij0c33hbyI71o1jL5L9MoWoacJUmOZwZz01S8jmtmtY
+
+{"theme": "dark"}
+
+### Patch user settings with a given property
+PATCH  http://localhost:8000/profile/user_settings/
+Content-Type: application/json
+Authorization: JWT eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzQ1MDE2Mzk1LCJpYXQiOjE3NDUwMTQ1OTUsImp0aSI6IjY5Yzg2YmJiMGQ5MTQ4MTQ5MzY4YzUxZjhiMDIzYjMwIiwidXNlcl9pZCI6MTV9.758ivQvCGheRd4KbTa9GCGhoVReYC_Kb-piNsD-ZWpM
+
+{"theme": "light"}

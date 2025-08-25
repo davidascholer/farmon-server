@@ -1,0 +1,6 @@
+{{ subject }}
+
+{{ url_text }}
+{{ url }}
+
+The {{ site_name }} Team
